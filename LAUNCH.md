@@ -1,8 +1,21 @@
 # Launch checklist for logigra.ru
 
-The site is built and tested, but not deployed yet: `deploy.yml` stops at
-`scripts/check-live.mjs` while `src/site-config.ts` still contains
-`REPLACE_ME_*` placeholders. Steps for the operator, in order.
+## Player landing on Hetzner
+
+The player landing can be published before the operator configures forms. Build
+and test it with `LOGIGRA_LANDING_ONLY=1` for both commands. This build shows
+Gridball, the author guides and the school page with applications closed. It
+does not embed the forms or include the draft policy or consent text.
+
+On Hetzner, the `logigra-site.conf` virtual host serves the active static
+release via `/var/www/logigra-site/current`. The two hostnames use the
+`logigra-site` certificate, and `www.logigra.ru` redirects to `logigra.ru`.
+
+## Full site with forms
+
+`deploy.yml` requires all operator values in `src/site-config.ts`. After
+filling them in, build and test without `LOGIGRA_LANDING_ONLY`. Follow the
+steps below if migrating the full site to GitHub Pages.
 
 ## 1. Yandex Forms (forms.yandex.ru)
 
@@ -62,7 +75,7 @@ Remove the parking record `A 5.9.52.200`, then add:
 | AAAA | @ | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
 | CNAME | www | lenpro-tech.github.io |
 
-Do not create `play` and `games` yet: they come with the store (P4/P5).
+Preserve the live DNS records for `play` and `games`.
 
 Check with `dig +short logigra.ru A`; it should return the four GitHub
 IPs. Once GitHub has issued the certificate:

@@ -11,3 +11,6 @@ export const PD_OPERATOR = {
   email: 'REPLACE_ME_EMAIL',
   revision: '2026-10-19',
 } as const;
+
+// The public landing can ship before the operator configures data collection.
+export const LANDING_ONLY = import.meta.env.LOGIGRA_LANDING_ONLY === '1';

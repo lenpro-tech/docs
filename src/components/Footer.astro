@@ -1,8 +1,9 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+import { LANDING_ONLY } from '../site-config';
 const ru = Astro.locals.starlightRoute.locale !== 'en';
 ---
 <Default><slot /></Default>
-<p class="lg-footer">
+{!LANDING_ONLY && <p class="lg-footer">
   <a href="/privacy/">{ru ? 'Политика обработки персональных данных' : 'Personal data policy (RU)'}</a>
-</p>
+</p>}

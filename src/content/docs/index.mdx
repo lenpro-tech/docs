@@ -19,7 +19,7 @@ hero:
 
 import Steps from '../../components/Steps.astro';
 import YandexForm from '../../components/YandexForm.astro';
-import { FORMS } from '../../site-config';
+import { FORMS, LANDING_ONLY } from '../../site-config';
 
 ## Как играть
 
@@ -39,6 +39,7 @@ import { FORMS } from '../../site-config';
 
 ### Доступ к публикации
 
-Оставьте почту и логин GitHub, если хотите отправить игру на ревью для каталога.
-
-<YandexForm src={FORMS.waitlist} title="Лист ожидания" lang="ru" />
+{LANDING_ONLY ? <p>Приём заявок на публикацию пока закрыт.</p> : <>
+  <p>Оставьте почту и логин GitHub, если хотите отправить игру на ревью для каталога.</p>
+  <YandexForm src={FORMS.waitlist} title="Лист ожидания" lang="ru" />
+</>}

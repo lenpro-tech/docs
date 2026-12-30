@@ -19,7 +19,7 @@ hero:
 
 import Steps from '../../../components/Steps.astro';
 import YandexForm from '../../../components/YandexForm.astro';
-import { FORMS } from '../../../site-config';
+import { FORMS, LANDING_ONLY } from '../../../site-config';
 
 ## How to play
 
@@ -39,6 +39,7 @@ You invent and verify, the AI writes the code.
 
 ### Publishing access
 
-Leave your email and GitHub username if you’d like to submit a game for review.
-
-<YandexForm src={FORMS.waitlist} title="Waitlist" lang="en" />
+{LANDING_ONLY ? <p>Publishing applications are currently closed.</p> : <>
+  <p>Leave your email and GitHub username if you’d like to submit a game for review.</p>
+  <YandexForm src={FORMS.waitlist} title="Waitlist" lang="en" />
+</>}

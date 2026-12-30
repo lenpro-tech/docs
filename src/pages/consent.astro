@@ -1,8 +1,8 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { PD_OPERATOR as op } from '../site-config';
+import { PD_OPERATOR as op, LANDING_ONLY } from '../site-config';
 ---
-<StarlightPage frontmatter={{ title: 'Согласие на обработку персональных данных', description: 'Текст согласия для форм на сайте Logigra.' }}>
+{!LANDING_ONLY && <StarlightPage frontmatter={{ title: 'Согласие на обработку персональных данных', description: 'Текст согласия для форм на сайте Logigra.' }}>
   <p>
     Отмечая пункт о согласии в форме на сайте logigra.ru, я свободно, своей волей и в своём интересе даю
     согласие оператору — {op.name}, ИНН {op.inn}, почтовый адрес: {op.address} — на обработку моих
@@ -19,4 +19,4 @@ import { PD_OPERATOR as op } from '../site-config';
     <a href={`mailto:${op.email}`}>{op.email}</a>. Подробности — в <a href="/privacy/">политике обработки
     персональных данных</a>.
   </p>
-</StarlightPage>
+</StarlightPage>}
