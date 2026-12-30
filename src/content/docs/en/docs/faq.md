@@ -17,10 +17,9 @@ code; you decide the rules and check the result by playing.
 
 Yes, for authors at launch.
 
-## When does the store open?
+## Can I play or publish a game now?
 
-Soon. Join the [waitlist](/en/#the-store-opens-soon) to hear first and
-to get access for publishing.
+You can play [Gridball](https://play.logigra.ru/play/gridball) now. If you’d like to submit your own game for review, [request publishing access](/en/#publishing-access).
 
 ## Who owns my game?
 

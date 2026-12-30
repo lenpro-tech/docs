@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 export const read = (p) => readFileSync(new URL(`../dist/${p}`, import.meta.url), 'utf8');
+const landingOnly = process.env.LOGIGRA_LANDING_ONLY === '1';
 const has = (p) => existsSync(new URL(`../dist/${p}`, import.meta.url));
 
 test('RU home at root, EN home under /en/', () => {
   assert.match(read('index.html'), /<html[^>]*lang="ru"/);
-  assert.match(read('index.html'), /Идея → игра с игроками/);
+  assert.match(read('index.html'), /Gridball\. Футбол на бумаге в клетку/);
   assert.match(read('en/index.html'), /<html[^>]*lang="en"/);
-  assert.match(read('en/index.html'), /Idea → a game people play/);
+  assert.match(read('en/index.html'), /Gridball\. Paper football on a grid/);
 });
 
 test('no internal platform name in the built site', () => {
@@ -51,31 +52,41 @@ test('schools landing: RU only, hero, form, consent link', () => {
   const t = read('schools/index.html');
   assert.match(t, /<html[^>]*lang="ru"/);
   assert.match(t, /Научите программировать, работать с ИИ и делать игры — за один проект/);
-  assert.match(t, /<iframe[^>]+src="https:\/\/forms\.yandex\.ru\//);
-  assert.match(t, /href="\/privacy\/"/);
+  if (landingOnly) {
+    assert.match(t, /Приём заявок на пилот пока закрыт/);
+    assert.doesNotMatch(t, /<iframe|href="\/privacy\/"/);
+  } else {
+    assert.match(t, /<iframe[^>]+src="https:\/\/forms\.yandex\.ru\//);
+    assert.match(t, /href="\/privacy\/"/);
+  }
   assert.ok(!has('en/schools/index.html'));
 });
 
 test('home pages: waitlist form, consent link, docs and schools CTAs', () => {
   for (const [p, docs, anchor] of [
-    ['index.html', '/docs/quickstart/', 'id="магазин-открывается-скоро"'],
-    ['en/index.html', '/en/docs/quickstart/', 'id="the-store-opens-soon"'],
+    ['index.html', '/docs/quickstart/', 'id="доступ-к-публикации"'],
+    ['en/index.html', '/en/docs/quickstart/', 'id="publishing-access"'],
   ]) {
     const t = read(p);
-    assert.match(t, /<iframe[^>]+src="https:\/\/forms\.yandex\.ru\//, p);
-    assert.match(t, /href="\/privacy\/"/, p);
+    if (landingOnly) {
+      assert.doesNotMatch(t, /<iframe|href="\/privacy\/"/, p);
+    } else {
+      assert.match(t, /<iframe[^>]+src="https:\/\/forms\.yandex\.ru\//, p);
+      assert.match(t, /href="\/privacy\/"/, p);
+    }
     assert.match(t, new RegExp(`href="${docs}"`), p);
     assert.ok(t.includes(anchor), `${p} ${anchor}`);
   }
   assert.match(read('index.html'), /href="\/schools\/"/);
-  assert.match(read('index.html'), /Магазин открывается скоро/);
-  assert.match(read('en/index.html'), /The store opens soon/);
+  assert.match(read('index.html'), /Для авторов игр/);
+  assert.match(read('en/index.html'), /For game creators/);
 });
 
-test('privacy page exists; nothing links to the unreleased store', () => {
-  assert.match(read('privacy/index.html'), /персональных данных/);
-  for (const p of ['index.html', 'en/index.html', 'schools/index.html']) {
-    assert.doesNotMatch(read(p), /play\.logigra\.ru/, p);
+test('home pages link to the live Gridball game and its rules', () => {
+  for (const p of ['index.html', 'en/index.html']) {
+    const t = read(p);
+    assert.ok(t.includes('href="https://play.logigra.ru/play/gridball"'), p);
+    assert.ok(t.includes('href="https://play.logigra.ru/g/gridball"'), p);
   }
 });
 
@@ -100,7 +111,13 @@ test('every docs page is listed in DOCS_ORDER (so it reaches llms.txt / llms-ful
   }
 });
 
-test('privacy: names Yandex as processor, no blanket no-cookies claim, separate consent page, footer link', () => {
+test('landing-only output has no unfinished operator data or forms', { skip: !landingOnly }, () => {
+  for (const url of walkDist().filter((url) => /\.(html|txt)$/.test(url.pathname))) {
+    assert.doesNotMatch(readFileSync(url, 'utf8'), /REPLACE_ME_|forms\.yandex\.ru\/u\//, url.pathname);
+  }
+});
+
+test('privacy: names Yandex as processor, no blanket no-cookies claim, separate consent page, footer link', { skip: landingOnly }, () => {
   const p = read('privacy/index.html');
   assert.match(p, /ООО «Яндекс»/);
   assert.doesNotMatch(p, /не использует cookies и системы аналитики/);

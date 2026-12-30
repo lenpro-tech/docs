@@ -1,8 +1,8 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { PD_OPERATOR as op } from '../site-config';
+import { PD_OPERATOR as op, LANDING_ONLY } from '../site-config';
 ---
-<StarlightPage frontmatter={{ title: 'Политика обработки персональных данных', description: 'Как Logigra обрабатывает данные из форм на сайте.' }}>
+{!LANDING_ONLY && <StarlightPage frontmatter={{ title: 'Политика обработки персональных данных', description: 'Как Logigra обрабатывает данные из форм на сайте.' }}>
   <p>Редакция от {op.revision}.</p>
 
   <h2 id="оператор">Оператор</h2>
@@ -51,4 +51,4 @@ import { PD_OPERATOR as op } from '../site-config';
     согласие — напишите на <a href={`mailto:${op.email}`}>{op.email}</a>. Мы ответим в течение 10 рабочих
     дней.
   </p>
-</StarlightPage>
+</StarlightPage>}

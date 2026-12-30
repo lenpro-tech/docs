@@ -1,7 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import YandexForm from '../components/YandexForm.astro';
-import { FORMS } from '../site-config';
+import { FORMS, LANDING_ONLY } from '../site-config';
 ---
 <StarlightPage
   frontmatter={{
@@ -11,7 +11,7 @@ import { FORMS } from '../site-config';
     hero: {
       title: 'Научите программировать, работать с ИИ и делать игры — за один проект',
       tagline: 'Ученики придумывают игру, ИИ пишет код, а они проверяют его тестами и доводят игру до публикации. В итоге — игра, в которую сможет сыграть весь класс.',
-      actions: [{ text: 'Оставить заявку', link: '#бесплатный-пилот', variant: 'primary', icon: 'right-arrow' }],
+      actions: LANDING_ONLY ? [] : [{ text: 'Оставить заявку', link: '#бесплатный-пилот', variant: 'primary', icon: 'right-arrow' }],
     },
   }}
 >
@@ -41,10 +41,12 @@ import { FORMS } from '../site-config';
   <ul>
     <li>каждую игру перед публикацией проверяет человек;</li>
     <li>клиент игры работает без доступа к сети;</li>
-    <li>заявки хранятся в РФ.</li>
+    {!LANDING_ONLY && <li>заявки хранятся в РФ.</li>}
   </ul>
 
   <h2 id="бесплатный-пилот">Бесплатный пилот</h2>
-  <p>Запускаем пилот с несколькими школами бесплатно. Оставьте заявку — свяжемся и обсудим формат.</p>
-  <YandexForm src={FORMS.schools} title="Заявка школы" lang="ru" />
+  {LANDING_ONLY ? <p>Приём заявок на пилот пока закрыт.</p> : <>
+    <p>Запускаем пилот с несколькими школами бесплатно. Оставьте заявку — свяжемся и обсудим формат.</p>
+    <YandexForm src={FORMS.schools} title="Заявка школы" lang="ru" />
+  </>}
 </StarlightPage>
