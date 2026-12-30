@@ -6,7 +6,7 @@ description: How a game gets from your machine into the store.
 ## Get access
 
 The catalog repository is private while the store is in preview. Leave
-your GitHub login in the [waitlist form](/en/#the-store-opens-soon); you
+your GitHub login in the [waitlist form](/en/#publishing-access); you
 get read access, which is enough to fork it and open pull requests.
 
 ## Steps

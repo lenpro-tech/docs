@@ -1,22 +1,33 @@
 ---
 title: Logigra
-description: Describe the rules of a game to your AI — get a game real people play.
+description: Gridball is paper football on a grid. Draw three segments, block your rival and score.
 template: splash
 hero:
-  title: Idea → a game people play
-  tagline: Describe the rules of a board or turn-based game to your AI — it builds the game on the Logigra engine. The server keeps play fair; you get a game real people play.
+  title: Gridball. Paper football on a grid
+  tagline: An online duel for two. Draw three segments a turn to reach the goal or block your rival. Play without signing up.
   actions:
-    - text: Quickstart
-      link: /en/docs/quickstart/
+    - text: Play Gridball
+      link: https://play.logigra.ru/play/gridball
       variant: primary
-      icon: right-arrow
+    - text: Game rules
+      link: https://play.logigra.ru/g/gridball
+      variant: secondary
+    - text: For game creators
+      link: "#for-game-creators"
+      variant: minimal
 ---
 
 import Steps from '../../../components/Steps.astro';
 import YandexForm from '../../../components/YandexForm.astro';
 import { FORMS } from '../../../site-config';
 
-## How it works
+## How to play
+
+Draw three segments per turn. Score in your rival’s goal. If they can’t make a full turn, you take a penalty shot. Find an opponent or invite a friend with a link.
+
+## For game creators
+
+Logigra is a platform for board and turn-based games. Build a game on the Logigra engine and playtest it with a friend. [Get started with the docs](/en/docs/quickstart/).
 
 <Steps items={[
   { title: 'Describe the rules', text: 'In your own words, as you would explain them to a friend.' },
@@ -26,15 +37,8 @@ import { FORMS } from '../../../site-config';
 
 You invent and verify, the AI writes the code.
 
-## It already works
+### Publishing access
 
-Gridball, a paper-football game, was built by an AI from a rules
-description with zero human code edits. 2000 simulated matches without
-an error, playtest passed. [How to do the same →](/en/docs/llm/)
-
-## The store opens soon
-
-Leave your email to hear about the launch. Add your GitHub login if you
-want to publish games: we will give you access to the catalog.
+Leave your email and GitHub username if you’d like to submit a game for review.
 
 <YandexForm src={FORMS.waitlist} title="Waitlist" lang="en" />

@@ -7,9 +7,9 @@ const has = (p) => existsSync(new URL(`../dist/${p}`, import.meta.url));
 
 test('RU home at root, EN home under /en/', () => {
   assert.match(read('index.html'), /<html[^>]*lang="ru"/);
-  assert.match(read('index.html'), /Идея → игра с игроками/);
+  assert.match(read('index.html'), /Gridball\. Футбол на бумаге в клетку/);
   assert.match(read('en/index.html'), /<html[^>]*lang="en"/);
-  assert.match(read('en/index.html'), /Idea → a game people play/);
+  assert.match(read('en/index.html'), /Gridball\. Paper football on a grid/);
 });
 
 test('no internal platform name in the built site', () => {
@@ -58,8 +58,8 @@ test('schools landing: RU only, hero, form, consent link', () => {
 
 test('home pages: waitlist form, consent link, docs and schools CTAs', () => {
   for (const [p, docs, anchor] of [
-    ['index.html', '/docs/quickstart/', 'id="магазин-открывается-скоро"'],
-    ['en/index.html', '/en/docs/quickstart/', 'id="the-store-opens-soon"'],
+    ['index.html', '/docs/quickstart/', 'id="доступ-к-публикации"'],
+    ['en/index.html', '/en/docs/quickstart/', 'id="publishing-access"'],
   ]) {
     const t = read(p);
     assert.match(t, /<iframe[^>]+src="https:\/\/forms\.yandex\.ru\//, p);
@@ -68,15 +68,17 @@ test('home pages: waitlist form, consent link, docs and schools CTAs', () => {
     assert.ok(t.includes(anchor), `${p} ${anchor}`);
   }
   assert.match(read('index.html'), /href="\/schools\/"/);
-  assert.match(read('index.html'), /Магазин открывается скоро/);
-  assert.match(read('en/index.html'), /The store opens soon/);
+  assert.match(read('index.html'), /Для авторов игр/);
+  assert.match(read('en/index.html'), /For game creators/);
 });
 
-test('privacy page exists; nothing links to the unreleased store', () => {
-  assert.match(read('privacy/index.html'), /персональных данных/);
-  for (const p of ['index.html', 'en/index.html', 'schools/index.html']) {
-    assert.doesNotMatch(read(p), /play\.logigra\.ru/, p);
+test('home pages link to the live Gridball game and its rules', () => {
+  for (const p of ['index.html', 'en/index.html']) {
+    const t = read(p);
+    assert.ok(t.includes('href="https://play.logigra.ru/play/gridball"'), p);
+    assert.ok(t.includes('href="https://play.logigra.ru/g/gridball"'), p);
   }
+  assert.match(read('privacy/index.html'), /персональных данных/);
 });
 
 import { readdirSync } from 'node:fs';
